@@ -52,7 +52,7 @@ select{font:inherit;font-weight:800;border:2px solid var(--line);border-radius:1
 .qc svg{width:100%;height:auto;display:block}
 .nm{position:absolute;left:10px;top:10px;line-height:1;padding:6px 12px;border-radius:99px;background:var(--navy);color:#fff;font-family:'Fredoka',sans-serif;font-size:17px}
 .ty{position:absolute;right:10px;top:10px;line-height:1;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#fff}
-.ty.S{background:var(--blue)}.ty.Q{background:var(--orange)}.ty.R{background:var(--green)}
+.ty.A{background:var(--green)}.ty.N{background:var(--red)}
 .bub{position:relative;margin:16px 14px 14px;background:#fff;border:3px solid var(--navy);border-radius:18px;padding:10px 14px;font-family:'Fredoka',sans-serif;font-weight:500;font-size:21px;line-height:1.25;color:#1c1a3d}
 .bub:before{content:"";position:absolute;left:26px;top:-14px;width:22px;height:22px;background:#fff;border-left:3px solid var(--navy);border-top:3px solid var(--navy);transform:rotate(45deg)}
 .qc.sm .bub{font-size:17px;margin:14px 10px 10px;padding:8px 12px}
@@ -115,7 +115,7 @@ th{background:var(--soft-yellow);font-family:'Fredoka',sans-serif}
 <div class="bunting" id="bunting"></div>
 <div class="wrap">
 <h1>Quote <span>Gossip</span></h1>
-<p>Say what people said. Direct speech to indirect speech in present simple and past simple. Works for one student or a group.</p>
+<p>Say what people said. Direct speech to indirect speech with affirmative and negative sentences in present simple and past simple. Works for one student or a group.</p>
 <div class="tabs" role="tablist" id="tabs"></div>
 </div>
 </header>
@@ -144,9 +144,9 @@ th{background:var(--soft-yellow);font-family:'Fredoka',sans-serif}
     <div>
       <h2 class="fred" style="margin:0 0 10px">Lesson plan, 75 to 90 minutes</h2>
       <ol class="steps">
-        <li><b>Rules on the board (10 min)</b><span>Go through the table on the right with two examples each. Only present simple and past simple are used. No future, no continuous.</span></li>
-        <li><b>Who said it? Report it, statements (15 min)</b><span>Type chip: Statements. Student reads the bubble and says what the character said.</span></li>
-        <li><b>Questions and requests (15 min)</b><span>Type chips Questions, then Requests. Use Build to check word order.</span></li>
+        <li><b>Rules on the board (10 min)</b><span>Go through the table on the right with two examples each. Only affirmative and negative sentences in present simple and past simple are used.</span></li>
+        <li><b>Report it, affirmative (15 min)</b><span>Chip: Affirmative. Student reads the bubble and says what the character said.</span></li>
+        <li><b>Report it, negative (15 min)</b><span>Chip: Negative. Watch for didn't + base verb. Use Build it to check.</span></li>
         <li><b>Find the speaker (10 min)</b><span>Reverse practice: read the indirect sentence, find the direct quote.</span></li>
         <li><b>Gossip cards (25 min)</b><span>Report it, hear the gossip (Play gossip), spot what is wrong, correct it. Truth script shows the wrong version and the true one.</span></li>
         <li><b>Detective and wrap-up (10 min)</b><span>Detective mode: pick the true sentence out of three. Add up the scores.</span></li>
@@ -162,15 +162,15 @@ th{background:var(--soft-yellow);font-family:'Fredoka',sans-serif}
           <tr><th>What changes</th><th>Direct</th><th>Indirect</th></tr>
           <tr><td>Present simple becomes past simple</td><td>"I brush my teeth."</td><td>She said that she brushed her teeth.</td></tr>
           <tr><td>Past simple stays past simple (we keep it simple)</td><td>"I missed the bus."</td><td>He said that he missed the bus.</td></tr>
-          <tr><td>Pronouns</td><td>I, my, you, your</td><td>she/he, her/his, I, my (the listener is you)</td></tr>
+          <tr><td>Pronouns</td><td>I, my</td><td>she/he, her/his</td></tr>
           <tr><td>Time and place words</td><td>yesterday, last week, these</td><td>the day before, the week before, those</td></tr>
-          <tr><td>Yes/no question</td><td>"Do you like coffee?"</td><td>She asked me if I liked coffee.</td></tr>
-          <tr><td>Wh- question: no do/does/did</td><td>"Where do you live?"</td><td>She asked me where I lived.</td></tr>
-          <tr><td>Request</td><td>"Please open the window."</td><td>She asked me to open the window.</td></tr>
+          <tr><td>Negative: don't / doesn't becomes didn't</td><td>"I don't take the bus."</td><td>He said that he didn't take the bus.</td></tr>
+          <tr><td>Past simple negative stays the same</td><td>"I didn't miss the bus."</td><td>He said that he didn't miss the bus.</td></tr>
+          <tr><td>After didn't use the base verb</td><td>"I don't drink coffee."</td><td>She said that she didn't drink coffee. (not drank)</td></tr>
         </table></div>
       </div>
       <div class="box" style="margin-top:16px"><h3>Good to know</h3>
-        <p style="margin:4px 0">Imagine each character is talking to you. That is why <i>you</i> becomes <i>I</i>.</p>
+        <p style="margin:4px 0">Said and told me both work: <i>She said that ...</i> or <i>She told me that ...</i>.</p>
         <p style="margin:8px 0 0">Formal grammar would change a direct past simple to the past perfect. This lesson skips that, so a past simple quote stays past simple.</p>
         <p style="margin:8px 0 0">Community cards (donate money, help the homeless, hold a bake sale, and more) are switched on with the Community chip.</p>
       </div>
@@ -522,78 +522,61 @@ function S(sc,q,sj,v,p,rest,det,pastDirect){
   var wr=[[ind.replace(' '+v+' ',' '+p+' '),pastDirect?'Keep the past simple verb here: '+v+'.':'Backshift: the present simple changes to the past simple ('+v+').'],
     [ind.replace(/that (she|he)\b/,'that I').replace(/\b(her|his)\b/g,'my'),'Change the pronouns: I and my become she/he and her/his.']];
   if(det)wr.push([ind.replace(det[0],det[1]),det[2]||'Wrong detail. Check what the character really said.']);
-  add(sc,'S',q,ind,alts,wr);
+  add(sc,'A',q,ind,alts,wr);
 }
-function Q(sc,q,wh,v,b,rest,det,sj,p){
-  sj=sj||'I';p=p||b;var N=SC[sc].name, ind=N+' asked me '+wh+' '+sj+' '+v+' '+rest+'.';
-  var alts=[N+' asked '+wh+' '+sj+' '+v+' '+rest+'.'];
-  var wr=[[N+' asked me '+wh+' did '+sj+' '+b+' '+rest+'.','In a reported question use normal word order. Do not use do, does or did.'],
-    [N+' asked me '+wh+' '+sj+' '+p+' '+rest+'.','Backshift: the present simple changes to the past simple ('+v+').'],
-    [ind.replace(' '+sj+' ',sj==='I'?' you ':' your ').replace(/\bmy\b/g,'your'),'The question was asked to you, so you becomes I and your becomes my.']];
-  if(sj!=='I')wr[2]=[ind.replace('my ','your '),'The question was asked to you, so your becomes my.'];
-  add(sc,'Q',q,ind,alts,wr);
-}
-function Rq(sc,q,b,rest,det){
-  var N=SC[sc].name, ind=N+' asked me to '+b+' '+rest+'.';
-  var wr=[[N+' asked me '+b+' '+rest+'.','After asked me, use to + the base verb.'],[N+' asked me that I '+b+' '+rest+'.','For a request use asked me to + verb, not a that-clause.']];
-  if(det)wr.push([ind.replace(det[0],det[1]),det[2]]);
-  add(sc,'R',q,ind,[N+' told me to '+b+' '+rest+'.'],wr);
+function Ng(sc,q,sj,v,b,rest,det,pastDirect){
+  var N=SC[sc].name, ind=N+" said that "+sj+" didn't "+b+" "+rest+".", core=sj+" did not "+b+" "+rest;
+  var alts=[N+' said that '+core+'.',N+" said "+sj+" didn't "+b+" "+rest+".",N+' said '+core+'.',N+" told me that "+sj+" didn't "+b+" "+rest+".",N+' told me that '+core+'.'];
+  var wr=[[ind.replace("didn't","doesn't"),pastDirect?"Keep the past simple negative: didn't + base verb.":"Backshift: don't / doesn't becomes didn't."],
+    [ind.replace("didn't "+b,"didn't "+v),"After didn't, use the base verb ("+b+"), not the past form."],
+    [ind.replace("didn't "+b,"not "+v),"Make the negative with didn't + the base verb."],
+    [ind.replace(/that (she|he)\b/,'that I').replace(/\b(her|his)\b/g,'my'),'Change the pronouns: I and my become she/he and her/his.']];
+  if(det)wr.push([ind.replace(det[0],det[1]),det[2]||'Wrong detail. Check what the character really said.']);
+  add(sc,'N',q,ind,alts,wr);
 }
 S('brush','I brush my teeth after breakfast.','she','brushed','brushes','her teeth after breakfast',['after breakfast','before breakfast']);
-Q('brush','Do you brush your teeth every night?','if','brushed','brush','my teeth every night');
-Rq('brush','Please use less toothpaste.','use','less toothpaste');
 S('bus','I take the bus to school every day.','he','took','takes','the bus to school every day',['the bus','the train']);
-Q('bus','Where do you take the bus?','where','took','take','the bus');
 S('bus','I missed the bus yesterday.','he','missed','misses','the bus the day before',['the day before','yesterday','Time words change: yesterday becomes the day before.'],1);
 S('cook','I cook dinner every evening.','she','cooked','cooks','dinner every evening',['dinner','lunch']);
-Q('cook','What do you eat for dinner?','what','ate','eat','for dinner');
-Rq('cook','Please pass the salt.','pass','the salt');
 S('dog','I walk my dog every morning.','he','walked','walks','his dog every morning',['every morning','every evening']);
-Q('dog','Does your dog like the park?','if','liked','like','the park',0,'my dog','likes');
 S('dog','My dog ran away yesterday.','his dog','ran away','runs away','the day before',['the day before','yesterday','Time words change: yesterday becomes the day before.'],1);
 S('homework','I do my homework after school.','she','did','does','her homework after school',['after school','before school']);
-Q('homework','Do you finish your homework early?','if','finished','finish','my homework early');
-Rq('homework','Please help me with my homework.','help','her with her homework');
 S('clean','I clean my room on Sundays.','he','cleaned','cleans','his room on Sundays',['on Sundays','on Mondays']);
-Q('clean','Do you clean your room every week?','if','cleaned','clean','my room every week');
-Rq('clean','Please open the window.','open','the window');
 S('coffee','I drink coffee every morning.','she','drank','drinks','coffee every morning',['coffee','tea']);
-Q('coffee','Do you like coffee?','if','liked','like','coffee');
-Rq('coffee','Please bring me a cup.','bring','her a cup');
 S('bike','I ride my bike to work.','he','rode','rides','his bike to work',['to work','to school']);
-Q('bike','Where do you ride your bike?','where','rode','ride','my bike');
 S('bike','I fixed my bike last week.','he','fixed','fixes','his bike the week before',['the week before','last week','Time words change: last week becomes the week before.'],1);
 S('read','I read a book before bed.','she','read','reads','a book before bed',['a book','a magazine']);
-Q('read','What do you read in your free time?','what','read','read','in my free time');
-Rq('read','Please lend me your book.','lend','her my book');
 S('plants','I water the plants every day.','he','watered','waters','the plants every day',['every day','every week']);
-Q('plants','Do you water your plants?','if','watered','water','my plants');
-Rq('plants','Please close the gate.','close','the gate');
 S('market','I buy vegetables at the market.','she','bought','buys','vegetables at the market',['vegetables','fruit']);
-Q('market','How much do you pay for fruit?','how much','paid','pay','for fruit');
 S('market','I bought some mangoes yesterday.','she','bought','buys','some mangoes the day before',['the day before','yesterday','Time words change: yesterday becomes the day before.'],1);
 S('dishes','I wash the dishes after dinner.','he','washed','washes','the dishes after dinner',['after dinner','before dinner']);
-Q('dishes','Do you wash the dishes at home?','if','washed','wash','the dishes at home');
-Rq('dishes','Please dry these plates.','dry','those plates',['those plates','these plates','Words like these change to those.']);
 S('donate','I donate money to charity every month.','she','donated','donates','money to charity every month',['every month','every year']);
-Q('donate','Do you donate money?','if','donated','donate','money');
-Rq('donate','Please give a little money.','give','a little money');
 S('homeless','I help homeless people every weekend.','he','helped','helps','homeless people every weekend',['every weekend','every night']);
-Q('homeless','Do you help people in need?','if','helped','help','people in need');
-Rq('homeless','Please share your food.','share','my food');
 S('bake','I hold a bake sale every year.','she','held','holds','a bake sale every year',['a bake sale','a car wash']);
-Q('bake','Do you like my cookies?','if','liked','like','her cookies');
-Rq('bake','Please buy a cupcake.','buy','a cupcake');
 S('trash','I pick up trash on the beach.','he','picked up','picks up','trash on the beach',['on the beach','in the park']);
-Q('trash','Do you pick up trash?','if','picked up','pick up','trash');
-Rq('trash','Please put the bottles in the bag.','put','the bottles in the bag');
 S('tree','I plant a tree every year.','she','planted','plants','a tree every year',['a tree','a flower']);
-Q('tree','Where do you plant trees?','where','planted','plant','trees');
-Rq('tree','Please hold the tree.','hold','the tree');
 S('clothes','I give my old clothes to poor families.','he','gave','gives','his old clothes to poor families',['old clothes','old toys']);
-Q('clothes','Do you give clothes to charity?','if','gave','give','clothes to charity');
-Rq('clothes','Please bring your old shirts.','bring','my old shirts');
-var TYN={S:'statement',Q:'question',R:'request'};
+Ng('brush',"I don't brush my teeth after breakfast.",'she','brushed','brush','her teeth after breakfast',['after breakfast','before breakfast']);
+Ng('bus',"I don't take the bus to school.",'he','took','take','the bus to school',['the bus','the train']);
+Ng('bus',"I didn't miss the bus yesterday.",'he','missed','miss','the bus the day before',['the day before','yesterday','Time words change: yesterday becomes the day before.'],1);
+Ng('cook',"I don't cook dinner on Mondays.",'she','cooked','cook','dinner on Mondays',['on Mondays','on Fridays']);
+Ng('dog',"I don't walk my dog in the evening.",'he','walked','walk','his dog in the evening',['in the evening','in the morning']);
+Ng('homework',"I don't do my homework at night.",'she','did','do','her homework at night',['at night','at noon']);
+Ng('clean',"I don't clean my room on Saturdays.",'he','cleaned','clean','his room on Saturdays',['on Saturdays','on Sundays']);
+Ng('coffee',"I don't drink coffee in the evening.",'she','drank','drink','coffee in the evening',['coffee','tea']);
+Ng('bike',"I don't ride my bike to school.",'he','rode','ride','his bike to school',['to school','to work']);
+Ng('bike',"I didn't fix my bike last week.",'he','fixed','fix','his bike the week before',['the week before','last week','Time words change: last week becomes the week before.'],1);
+Ng('read',"I don't read books on the bus.",'she','read','read','books on the bus',['on the bus','in bed']);
+Ng('plants',"I don't water the plants on Sundays.",'he','watered','water','the plants on Sundays',['on Sundays','on Mondays']);
+Ng('market',"I don't buy fruit at the market.",'she','bought','buy','fruit at the market',['fruit','fish']);
+Ng('dishes',"I don't wash the dishes after lunch.",'he','washed','wash','the dishes after lunch',['after lunch','after dinner']);
+Ng('donate',"I don't donate old clothes.",'she','donated','donate','old clothes',['old clothes','old toys']);
+Ng('homeless',"I don't help homeless people on weekdays.",'he','helped','help','homeless people on weekdays',['on weekdays','on weekends']);
+Ng('bake',"I don't hold a bake sale in winter.",'she','held','hold','a bake sale in winter',['in winter','in summer']);
+Ng('trash',"I don't pick up trash at night.",'he','picked up','pick up','trash at night',['at night','in the morning']);
+Ng('tree',"I don't plant trees in summer.",'she','planted','plant','trees in summer',['in summer','in spring']);
+Ng('clothes',"I don't give my new clothes to strangers.",'he','gave','give','his new clothes to strangers',['to strangers','to friends']);
+var TYN={A:'affirmative',N:'negative'};
 
 /* ---------- state ---------- */
 var st={mode:'solo',n:4,daily:true,comm:false,type:'all',pts:[0],cur:0,streak:0};
@@ -629,7 +612,7 @@ $('#plN').onchange=function(){st.n=+this.value;st.pts=new Array(st.n).fill(0);st
 var catC=$('#catChips'),typC=$('#typeChips');
 [['d','Daily life'],['c','Community']].forEach(function(c){var b=document.createElement('button');b.className='chip'+(c[0]==='c'?' c2':'');b.textContent=c[1];b.dataset.k=c[0];b.setAttribute('aria-pressed',c[0]==='d');b.onclick=function(){
   var k=c[0]==='d'?'daily':'comm',other=c[0]==='d'?'comm':'daily';if(st[k]&&!st[other])return;st[k]=!st[k];b.setAttribute('aria-pressed',st[k]);cur=null;deck=[];rerender(true)};catC.appendChild(b)});
-[['all','All types'],['S','Statements'],['Q','Questions'],['R','Requests']].forEach(function(c){var b=document.createElement('button');b.className='chip';b.textContent=c[1];b.dataset.k=c[0];b.setAttribute('aria-pressed',c[0]==='all');b.onclick=function(){st.type=c[0];$$('.chip',typC).forEach(function(x){x.setAttribute('aria-pressed',x.dataset.k===st.type)});cur=null;deck=[];rerender(true)};typC.appendChild(b)});
+[['all','All sentences'],['A','Affirmative'],['N','Negative']].forEach(function(c){var b=document.createElement('button');b.className='chip';b.textContent=c[1];b.dataset.k=c[0];b.setAttribute('aria-pressed',c[0]==='all');b.onclick=function(){st.type=c[0];$$('.chip',typC).forEach(function(x){x.setAttribute('aria-pressed',x.dataset.k===st.type)});cur=null;deck=[];rerender(true)};typC.appendChild(b)});
 function rerender(fresh){var t=tab();if(t==='who')renderWho(fresh);if(t==='gossip')renderGossip(fresh)}
 
 /* ---------- score ---------- */
@@ -651,7 +634,7 @@ function cardHTML(it,o){
   o=o||{};var s=SC[it.sc];
   return '<div class="qc '+(o.sm?'sm':'')+' pop"><div class="pic">'+(o.letter?'<span class="lt" style="position:absolute;left:10px;top:10px;line-height:1;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#1c1a3d;color:#fff;font-family:Fredoka,sans-serif;font-size:19px;z-index:2">'+o.letter+'</span>':'')+pic(it.sc)+(o.name===false?'':'<span class="nm" '+(o.letter?'style="left:52px"':'')+'>'+s.name+'</span>')+(o.type===false?'':'<span class="ty '+it.t+'">'+TYN[it.t]+'</span>')+'</div>'+(o.bubble===false?'':'<div class="bub">&ldquo;'+esc(it.q)+'&rdquo;</div>')+'</div>';
 }
-function startHint(it){return it.t==='S'?'Start with: '+SC[it.sc].name+' said that ...':it.t==='Q'?'Start with: '+SC[it.sc].name+' asked me if / where / what ... (normal word order)':'Start with: '+SC[it.sc].name+' asked me to ...'}
+function startHint(it){return 'Start with: '+SC[it.sc].name+' said that ...'+(it.t==='N'?' (negative: use didn\'t + base verb)':'')}
 
 /* ---------- tiles ---------- */
 function Tiles(root,o){
@@ -699,7 +682,7 @@ function renderWho(fresh){
     if(fresh||!cur){cur=nextItem();showTiles=showModel=showHint=false}
     if(!cur){b.innerHTML=empty();return}
     var it=cur;
-    b.innerHTML='<div class="two"><div>'+cardHTML(it)+'</div><div class="box">'+turnBanner()+'<h3>Say what '+SC[it.sc].name+' said</h3><p style="margin:0 0 10px">Use indirect speech. Imagine '+SC[it.sc].name+' is talking to you.</p>'+
+    b.innerHTML='<div class="two"><div>'+cardHTML(it)+'</div><div class="box">'+turnBanner()+'<h3>Say what '+SC[it.sc].name+' said</h3><p style="margin:0 0 10px">Use indirect speech: '+SC[it.sc].name+' said that ...</p>'+
       '<div class="row"><button class="btn o sm" id="wHint">Hint</button><button class="btn sm" id="wTiles">Build it</button><button class="btn g sm" id="wModel">Show model</button><button class="btn p sm" id="wListen">Listen</button></div>'+
       '<div class="hint" id="wHintBox" style="margin-top:10px" '+(showHint?'':'hidden')+'>'+esc(startHint(it))+'</div>'+
       '<div id="wBuild" '+(showTiles?'':'hidden')+'></div>'+
@@ -721,7 +704,7 @@ function renderWho(fresh){
       findSet={t:t,opts:shuffle([t].concat(ds))};findDone=false;
     }
     var t2=findSet.t,sent=t2.ind.replace(SC[t2.sc].name,'Someone');
-    b.innerHTML=turnBanner()+'<div class="box" style="margin-bottom:14px"><h3>Who said it?</h3><p class="say" style="margin:0">'+esc(sent)+'</p><div class="row" style="margin-top:10px"><button class="btn p sm" id="fListen">Listen</button></div><div class="hint" style="margin-top:10px">Find the person. Then say the real words they used (direct speech).</div></div>'+
+    b.innerHTML=turnBanner()+'<div class="box" style="margin-bottom:14px"><h3>Who said it?</h3><p class="say" style="margin:0">'+esc(sent)+'</p><div class="row" style="margin-top:10px"><button class="btn p sm" id="fListen">Listen</button></div><div class="hint" style="margin-top:10px">Find the person. Then say the real words they used (direct speech). Watch the pronouns and the tense.</div></div>'+
       '<div class="trio">'+findSet.opts.map(function(o,i){return '<button class="opt" data-i="'+i+'"><div style="position:relative">'+cardHTML(o,{sm:1,letter:'ABC'[i],type:false,name:false})+'</div></button>'}).join('')+'</div><div class="msg" id="fMsg"></div><div class="row" style="margin-top:8px"><button class="btn ghost" id="fNext">Next</button></div>';
     $('#fListen').onclick=function(){speak(sent)};
     $$('.opt').forEach(function(btn){btn.onclick=function(){
